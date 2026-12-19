@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stone-canvas: #EAE8E3;
+  --color-stone-light: #F2F0EC;
+  --color-stone-card: #E3E0DA;
+  --color-obsidian: #111111;
+  --color-obsidian-soft: #1B1B1B;
+  --color-ash: #6B6963;
+  --color-hairline: rgba(17, 17, 17, 0.12);
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-stone-canvas);
+    color: var(--color-obsidian);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Infinite Marquee Ticker */
+@keyframes zevi-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: zevi-marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EAE8E3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8B5AE;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #111111;
+}
